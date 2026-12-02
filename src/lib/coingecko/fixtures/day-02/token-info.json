@@ -1,0 +1,43 @@
+{
+  "data": {
+    "id": "solana_HoLotypeSpecimenTokencMefPcy3UGJCvqexAAG8zNw",
+    "type": "token_info",
+    "attributes": {
+      "address": "HoLotypeSpecimenTokencMefPcy3UGJCvqexAAG8zNw",
+      "name": "Holotype Specimen Token",
+      "symbol": "SPECMN",
+      "decimals": 6,
+      "image_url": null,
+      "coingecko_coin_id": null,
+      "websites": [
+        "https://example.invalid/holotype-specimen-token"
+      ],
+      "description": "Synthetic specimen token used by the Holotype test suite and demo. It does not exist on any chain and has no market. Every figure in this fixture was written by hand.",
+      "discord_url": "https://discord.invalid/holotype-specimen",
+      "telegram_handle": null,
+      "twitter_handle": null,
+      "categories": [
+        "synthetic-fixture"
+      ],
+      "gt_score": 54.3,
+      "gt_score_details": {
+        "info": 70,
+        "pool": 62.5,
+        "transactions": 48.2,
+        "holders": 35.9,
+        "creation": 55
+      },
+      "mint_authority": "no",
+      "freeze_authority": "no",
+      "holders": {
+        "count": 1842,
+        "distribution_percentage": {
+          "top_10": 38.4,
+          "11_30": 4.1,
+          "31_50": 2.3,
+          "rest": 55.2
+        }
+      }
+    }
+  }
+}

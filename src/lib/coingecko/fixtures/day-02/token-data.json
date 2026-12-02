@@ -1,0 +1,70 @@
+{
+  "data": {
+    "id": "solana_HoLotypeSpecimenTokencMefPcy3UGJCvqexAAG8zNw",
+    "type": "token",
+    "attributes": {
+      "address": "HoLotypeSpecimenTokencMefPcy3UGJCvqexAAG8zNw",
+      "name": "Holotype Specimen Token",
+      "symbol": "SPECMN",
+      "decimals": 6,
+      "image_url": null,
+      "coingecko_coin_id": null,
+      "total_supply": "1000000000000000",
+      "normalized_total_supply": "1000000000.000000",
+      "price_usd": "0.0041",
+      "fdv_usd": "4100000.00",
+      "market_cap_usd": null,
+      "total_reserve_in_usd": "381300.00",
+      "volume_usd": {
+        "h24": "455550.00"
+      }
+    },
+    "relationships": {
+      "top_pools": {
+        "data": [
+          {
+            "id": "solana_HoLoPooLAaaQtAqFFahPaNqAjdJTpC1ttky8DKi4DJd7",
+            "type": "pool"
+          },
+          {
+            "id": "solana_HoLoPooLBbbSJyzhedFTUU8p5rkhjvRULF49jc5Jb5PD",
+            "type": "pool"
+          },
+          {
+            "id": "solana_HoLoPooLCccDb8Km2vQfWZUwB5kYebGFUYzcwE5V3zEQ",
+            "type": "pool"
+          }
+        ]
+      }
+    }
+  },
+  "included": [
+    {
+      "id": "solana_HoLoPooLAaaQtAqFFahPaNqAjdJTpC1ttky8DKi4DJd7",
+      "type": "pool",
+      "attributes": {
+        "address": "HoLoPooLAaaQtAqFFahPaNqAjdJTpC1ttky8DKi4DJd7",
+        "name": "SPECMN / SOL",
+        "reserve_in_usd": "328000.00"
+      }
+    },
+    {
+      "id": "solana_HoLoPooLBbbSJyzhedFTUU8p5rkhjvRULF49jc5Jb5PD",
+      "type": "pool",
+      "attributes": {
+        "address": "HoLoPooLBbbSJyzhedFTUU8p5rkhjvRULF49jc5Jb5PD",
+        "name": "SPECMN / SOL (B)",
+        "reserve_in_usd": "41000.00"
+      }
+    },
+    {
+      "id": "solana_HoLoPooLCccDb8Km2vQfWZUwB5kYebGFUYzcwE5V3zEQ",
+      "type": "pool",
+      "attributes": {
+        "address": "HoLoPooLCccDb8Km2vQfWZUwB5kYebGFUYzcwE5V3zEQ",
+        "name": "SPECMN / SOL (C)",
+        "reserve_in_usd": "12300.00"
+      }
+    }
+  ]
+}

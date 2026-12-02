@@ -1,0 +1,92 @@
+{
+  "data": [
+    {
+      "id": "solana_HoLoTxSigUuYtgttZDpEcuSNWHY362eY3M3udKw8RsWV4AWym3NF2v2NP8iLRkVJFGR7KYf5oxumk1epDChirPA",
+      "type": "liquidity_event",
+      "attributes": {
+        "kind": "remove",
+        "tx_hash": "HoLoTxSigUuYtgttZDpEcuSNWHY362eY3M3udKw8RsWV4AWym3NF2v2NP8iLRkVJFGR7KYf5oxumk1epDChirPA",
+        "tx_from_address": "HoLoDepLoyerwxjw3GBiGBTeDHQHtAhRqP4QDfNGXHaE",
+        "block_number": 320099800,
+        "block_timestamp": "2026-11-11T12:04:50Z",
+        "amount_usd": "13680.00",
+        "base_token_amount": "40000000.000000",
+        "quote_token_amount": "68.400000000"
+      },
+      "relationships": {
+        "pool": {
+          "data": {
+            "id": "solana_HoLoPooLAaaQtAqFFahPaNqAjdJTpC1ttky8DKi4DJd7",
+            "type": "pool"
+          }
+        }
+      }
+    },
+    {
+      "id": "solana_HoLoTxSigVv73usTjU1YTRyikrykcG7EnzX2QF4PaKHmpKSQygZULu98777gBRNe6t58BjcL8JQMv2SMcrL2QSE",
+      "type": "liquidity_event",
+      "attributes": {
+        "kind": "remove",
+        "tx_hash": "HoLoTxSigVv73usTjU1YTRyikrykcG7EnzX2QF4PaKHmpKSQygZULu98777gBRNe6t58BjcL8JQMv2SMcrL2QSE",
+        "tx_from_address": "HoLoDepLoyerwxjw3GBiGBTeDHQHtAhRqP4QDfNGXHaE",
+        "block_number": 320097200,
+        "block_timestamp": "2026-11-11T10:58:12Z",
+        "amount_usd": "24600.00",
+        "base_token_amount": "60000000.000000",
+        "quote_token_amount": "123.000000000"
+      },
+      "relationships": {
+        "pool": {
+          "data": {
+            "id": "solana_HoLoPooLAaaQtAqFFahPaNqAjdJTpC1ttky8DKi4DJd7",
+            "type": "pool"
+          }
+        }
+      }
+    },
+    {
+      "id": "solana_HoLoTxSigWwxB7wXEKWhzG87BFhEQn4CsZzMac3jMnR6DMCSkUjLDGZEYBQbU9G21NBH57fCpP5MQQqEvtzZSJB",
+      "type": "liquidity_event",
+      "attributes": {
+        "kind": "remove",
+        "tx_hash": "HoLoTxSigWwxB7wXEKWhzG87BFhEQn4CsZzMac3jMnR6DMCSkUjLDGZEYBQbU9G21NBH57fCpP5MQQqEvtzZSJB",
+        "tx_from_address": "HoLoDepLoyerwxjw3GBiGBTeDHQHtAhRqP4QDfNGXHaE",
+        "block_number": 320094600,
+        "block_timestamp": "2026-11-11T09:41:33Z",
+        "amount_usd": "65920.00",
+        "base_token_amount": "80000000.000000",
+        "quote_token_amount": "329.600000000"
+      },
+      "relationships": {
+        "pool": {
+          "data": {
+            "id": "solana_HoLoPooLAaaQtAqFFahPaNqAjdJTpC1ttky8DKi4DJd7",
+            "type": "pool"
+          }
+        }
+      }
+    },
+    {
+      "id": "solana_HoLoTxSigXxwKMbcD4QyGbVgDaCht2Z2jkUqMaNHEZ9KBNC2HM3ff7AHBS5oVU92K3M46BMWdxQXXref6Sg8L5N",
+      "type": "liquidity_event",
+      "attributes": {
+        "kind": "remove",
+        "tx_hash": "HoLoTxSigXxwKMbcD4QyGbVgDaCht2Z2jkUqMaNHEZ9KBNC2HM3ff7AHBS5oVU92K3M46BMWdxQXXref6Sg8L5N",
+        "tx_from_address": "HoLoDepLoyerwxjw3GBiGBTeDHQHtAhRqP4QDfNGXHaE",
+        "block_number": 320092000,
+        "block_timestamp": "2026-11-10T22:17:06Z",
+        "amount_usd": "78600.00",
+        "base_token_amount": "30000000.000000",
+        "quote_token_amount": "393.000000000"
+      },
+      "relationships": {
+        "pool": {
+          "data": {
+            "id": "solana_HoLoPooLAaaQtAqFFahPaNqAjdJTpC1ttky8DKi4DJd7",
+            "type": "pool"
+          }
+        }
+      }
+    }
+  ]
+}

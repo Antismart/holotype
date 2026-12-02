@@ -1,0 +1,44 @@
+{
+  "variant": "day-02",
+  "synthetic": true,
+  "note": "Hand-authored synthetic fixture. Not real market data. See ../README.md.",
+  "mint": "HoLotypeSpecimenTokencMefPcy3UGJCvqexAAG8zNw",
+  "name": "Holotype Specimen Token",
+  "symbol": "SPECMN",
+  "decimals": 6,
+  "totalSupplyTokens": "1000000000.000000",
+  "capturedAt": "2026-11-02T14:05:00.000Z",
+  "coingeckoId": null,
+  "topPoolAddress": "HoLoPooLAaaQtAqFFahPaNqAjdJTpC1ttky8DKi4DJd7",
+  "referenceSolUsd": 100,
+  "invariants": {
+    "priceUsd": 0.0041,
+    "fdvUsd": 4100000,
+    "totalReserveUsd": 381300,
+    "totalVolume24hUsd": 455550,
+    "poolReserveUsd": {
+      "HoLoPooLAaaQtAqFFahPaNqAjdJTpC1ttky8DKi4DJd7": 328000,
+      "HoLoPooLBbbSJyzhedFTUU8p5rkhjvRULF49jc5Jb5PD": 41000,
+      "HoLoPooLCccDb8Km2vQfWZUwB5kYebGFUYzcwE5V3zEQ": 12300
+    },
+    "poolBaseTokens": {
+      "HoLoPooLAaaQtAqFFahPaNqAjdJTpC1ttky8DKi4DJd7": "40000000.000000",
+      "HoLoPooLBbbSJyzhedFTUU8p5rkhjvRULF49jc5Jb5PD": "5000000.000000",
+      "HoLoPooLCccDb8Km2vQfWZUwB5kYebGFUYzcwE5V3zEQ": "1500000.000000"
+    },
+    "holderCount": 1842,
+    "topHolderCount": 13,
+    "top10SharePct": 38.4,
+    "topHolderSharePctSum": 39.47,
+    "largestHolderAddress": "HoLoHoLderAackhqbtwAYWMkpCJF5ZEoXmAJ4eF3wkrQ"
+  },
+  "durationsMs": {
+    "onchain.token_data": 142,
+    "onchain.token_info": 118,
+    "onchain.top_pools": 173,
+    "onchain.top_holders": 211,
+    "onchain.holders_chart": 164,
+    "onchain.trades": 196,
+    "onchain.pool_liquidity_events": 158
+  }
+}

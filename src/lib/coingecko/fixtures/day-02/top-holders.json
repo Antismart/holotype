@@ -1,0 +1,102 @@
+{
+  "data": {
+    "id": "solana_HoLotypeSpecimenTokencMefPcy3UGJCvqexAAG8zNw",
+    "type": "token_top_holders",
+    "attributes": {
+      "holders": [
+        {
+          "rank": 1,
+          "address": "HoLoHoLderAackhqbtwAYWMkpCJF5ZEoXmAJ4eF3wkrQ",
+          "label": null,
+          "amount": "186000000.000000",
+          "percentage": "18.6000"
+        },
+        {
+          "rank": 2,
+          "address": "HoLoPooLAaaQtAqFFahPaNqAjdJTpC1ttky8DKi4DJd7",
+          "label": "HoloSwap: SPECMN / SOL pool",
+          "amount": "40000000.000000",
+          "percentage": "4.0000"
+        },
+        {
+          "rank": 3,
+          "address": "HoLoHoLderBbBNQoeWrg7yqaKsaECJmEwdXxMAQwzMYy",
+          "label": null,
+          "amount": "38500000.000000",
+          "percentage": "3.8500"
+        },
+        {
+          "rank": 4,
+          "address": "HoLoHoLderCcgxA2beVpzW148VooPd5RVEqwL7U5333r",
+          "label": null,
+          "amount": "31000000.000000",
+          "percentage": "3.1000"
+        },
+        {
+          "rank": 5,
+          "address": "HoLoHoLderDdtUaWeJao735q3zGQ5frBjF4sMEcQFJEJ",
+          "label": null,
+          "amount": "24500000.000000",
+          "percentage": "2.4500"
+        },
+        {
+          "rank": 6,
+          "address": "HoLoHoLderEe2K4JBMqusVLhRCYKUUoFKBEYLig5TbRM",
+          "label": null,
+          "amount": "19000000.000000",
+          "percentage": "1.9000"
+        },
+        {
+          "rank": 7,
+          "address": "HoLoHoLderFfYXd5DR8MWWL1DbK6zYGvJc19GKdYMV2H",
+          "label": null,
+          "amount": "15500000.000000",
+          "percentage": "1.5500"
+        },
+        {
+          "rank": 8,
+          "address": "HoLoHoLderGgHEP3qaNSvGNDGSPvE1iRv7cwLD1uqu75",
+          "label": null,
+          "amount": "12000000.000000",
+          "percentage": "1.2000"
+        },
+        {
+          "rank": 9,
+          "address": "HoLoHoLderHhwvm1dfBJrXF1ckRMnEr6FiLUHPB3Ciuv",
+          "label": null,
+          "amount": "9500000.000000",
+          "percentage": "0.9500"
+        },
+        {
+          "rank": 10,
+          "address": "HoLoHoLderJjH9UyGv5GrBYqziDumK4WMdh5oho5vKb6",
+          "label": null,
+          "amount": "8000000.000000",
+          "percentage": "0.8000"
+        },
+        {
+          "rank": 11,
+          "address": "HoLoPooLBbbSJyzhedFTUU8p5rkhjvRULF49jc5Jb5PD",
+          "label": "HoloSwap: SPECMN / SOL (B) pool",
+          "amount": "5000000.000000",
+          "percentage": "0.5000"
+        },
+        {
+          "rank": 12,
+          "address": "HoLoHoLderKkBFKw3JKG7rZZML5TX1DtLDh95Z7MPcgL",
+          "label": null,
+          "amount": "4200000.000000",
+          "percentage": "0.4200"
+        },
+        {
+          "rank": 13,
+          "address": "HoLoPooLCccDb8Km2vQfWZUwB5kYebGFUYzcwE5V3zEQ",
+          "label": "HoloSwap: SPECMN / SOL (C) pool",
+          "amount": "1500000.000000",
+          "percentage": "0.1500"
+        }
+      ],
+      "last_updated_at": "2026-11-02T14:05:00.000Z"
+    }
+  }
+}

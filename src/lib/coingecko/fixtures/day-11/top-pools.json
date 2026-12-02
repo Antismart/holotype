@@ -1,0 +1,172 @@
+{
+  "data": [
+    {
+      "id": "solana_HoLoPooLAaaQtAqFFahPaNqAjdJTpC1ttky8DKi4DJd7",
+      "type": "pool",
+      "attributes": {
+        "address": "HoLoPooLAaaQtAqFFahPaNqAjdJTpC1ttky8DKi4DJd7",
+        "name": "SPECMN / SOL",
+        "base_token_price_usd": "0.00016",
+        "quote_token_price_usd": "100.00",
+        "base_token_price_quote_token": "0.0000016",
+        "reserve_in_usd": "9600.00",
+        "pool_created_at": "2026-11-01T09:12:44Z",
+        "fdv_usd": "160000.00",
+        "market_cap_usd": null,
+        "price_change_percentage": {
+          "m5": "0.0",
+          "h1": "0.0",
+          "h24": "-87.4"
+        },
+        "volume_usd": {
+          "m5": "0.0",
+          "h1": "0.0",
+          "h24": "61400.00"
+        },
+        "transactions": {
+          "h24": {
+            "buys": 41,
+            "sells": 596,
+            "buyers": null,
+            "sellers": null
+          }
+        }
+      },
+      "relationships": {
+        "base_token": {
+          "data": {
+            "id": "solana_HoLotypeSpecimenTokencMefPcy3UGJCvqexAAG8zNw",
+            "type": "token"
+          }
+        },
+        "quote_token": {
+          "data": {
+            "id": "solana_So11111111111111111111111111111111111111112",
+            "type": "token"
+          }
+        },
+        "dex": {
+          "data": {
+            "id": "holoswap-synthetic",
+            "type": "dex"
+          }
+        }
+      }
+    },
+    {
+      "id": "solana_HoLoPooLBbbSJyzhedFTUU8p5rkhjvRULF49jc5Jb5PD",
+      "type": "pool",
+      "attributes": {
+        "address": "HoLoPooLBbbSJyzhedFTUU8p5rkhjvRULF49jc5Jb5PD",
+        "name": "SPECMN / SOL (B)",
+        "base_token_price_usd": "0.00016",
+        "quote_token_price_usd": "100.00",
+        "base_token_price_quote_token": "0.0000016",
+        "reserve_in_usd": "4160.00",
+        "pool_created_at": "2026-11-01T11:48:03Z",
+        "fdv_usd": "160000.00",
+        "market_cap_usd": null,
+        "price_change_percentage": {
+          "m5": "0.0",
+          "h1": "0.0",
+          "h24": "-86.1"
+        },
+        "volume_usd": {
+          "m5": "0.0",
+          "h1": "0.0",
+          "h24": "1860.00"
+        },
+        "transactions": {
+          "h24": {
+            "buys": 3,
+            "sells": 47,
+            "buyers": null,
+            "sellers": null
+          }
+        }
+      },
+      "relationships": {
+        "base_token": {
+          "data": {
+            "id": "solana_HoLotypeSpecimenTokencMefPcy3UGJCvqexAAG8zNw",
+            "type": "token"
+          }
+        },
+        "quote_token": {
+          "data": {
+            "id": "solana_So11111111111111111111111111111111111111112",
+            "type": "token"
+          }
+        },
+        "dex": {
+          "data": {
+            "id": "holoswap-synthetic",
+            "type": "dex"
+          }
+        }
+      }
+    },
+    {
+      "id": "solana_HoLoPooLCccDb8Km2vQfWZUwB5kYebGFUYzcwE5V3zEQ",
+      "type": "pool",
+      "attributes": {
+        "address": "HoLoPooLCccDb8Km2vQfWZUwB5kYebGFUYzcwE5V3zEQ",
+        "name": "SPECMN / SOL (C)",
+        "base_token_price_usd": "0.00016",
+        "quote_token_price_usd": "100.00",
+        "base_token_price_quote_token": "0.0000016",
+        "reserve_in_usd": "1440.00",
+        "pool_created_at": "2026-11-01T17:30:21Z",
+        "fdv_usd": "160000.00",
+        "market_cap_usd": null,
+        "price_change_percentage": {
+          "m5": "0.0",
+          "h1": "0.0",
+          "h24": "-84.7"
+        },
+        "volume_usd": {
+          "m5": "0.0",
+          "h1": "0.0",
+          "h24": "246.00"
+        },
+        "transactions": {
+          "h24": {
+            "buys": 0,
+            "sells": 9,
+            "buyers": null,
+            "sellers": null
+          }
+        }
+      },
+      "relationships": {
+        "base_token": {
+          "data": {
+            "id": "solana_HoLotypeSpecimenTokencMefPcy3UGJCvqexAAG8zNw",
+            "type": "token"
+          }
+        },
+        "quote_token": {
+          "data": {
+            "id": "solana_So11111111111111111111111111111111111111112",
+            "type": "token"
+          }
+        },
+        "dex": {
+          "data": {
+            "id": "holoswap-synthetic",
+            "type": "dex"
+          }
+        }
+      }
+    }
+  ],
+  "included": [
+    {
+      "id": "holoswap-synthetic",
+      "type": "dex",
+      "attributes": {
+        "name": "HoloSwap (synthetic fixture DEX)"
+      }
+    }
+  ]
+}

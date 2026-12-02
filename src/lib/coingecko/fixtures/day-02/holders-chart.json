@@ -1,0 +1,34 @@
+{
+  "data": {
+    "id": "solana_HoLotypeSpecimenTokencMefPcy3UGJCvqexAAG8zNw",
+    "type": "holders_chart",
+    "attributes": {
+      "holders_chart": [
+        [
+          1793534400,
+          218
+        ],
+        [
+          1793556000,
+          503
+        ],
+        [
+          1793577600,
+          1024
+        ],
+        [
+          1793599200,
+          1511
+        ],
+        [
+          1793620800,
+          1842
+        ]
+      ]
+    }
+  },
+  "meta": {
+    "interval_hours": 6,
+    "note": "synthetic fixture series"
+  }
+}
