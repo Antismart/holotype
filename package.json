@@ -1,0 +1,42 @@
+{
+  "name": "holotype",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Dated, sourced, verifiable records of long-tail Solana token state, anchored on Solana.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "scan:secrets": "bash scripts/scan-secrets.sh",
+    "verify": "npm run format:check && npm run typecheck && npm run test && npm run scan:secrets"
+  },
+  "dependencies": {
+    "@solana/web3.js": "^3.2.1",
+    "next": "^16.5.0",
+    "pg": "^8.23.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "@types/pg": "^8.23.1",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^16.5.0",
+    "prettier": "^3.10.1",
+    "typescript": "^6.0.3",
+    "vitest": "^5.1.2"
+  }
+}
