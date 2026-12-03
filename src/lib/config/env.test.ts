@@ -51,6 +51,25 @@ describe('loadConfig', () => {
     expect(config.anchor.rpcUrl).toBe('https://rpc.example/devnet');
   });
 
+  it('reads the environment when called, not when the module was loaded', () => {
+    // Regression guard. Next.js's production bundler inlines `process.env` references in server
+    // code at build time, which froze a built image to its build machine's settings. If someone
+    // simplifies loadConfig back to a direct `process.env` default, this test is what should fail
+    // rather than a deployed build quietly serving fixtures under a live label.
+    const previous = process.env.HOLOTYPE_FIXTURE_VARIANT;
+    try {
+      process.env.HOLOTYPE_FIXTURE_VARIANT = 'day-02';
+      expect(loadConfig().fixtureVariant).toBe('day-02');
+      process.env.HOLOTYPE_FIXTURE_VARIANT = 'day-11';
+      expect(loadConfig().fixtureVariant).toBe('day-11');
+      delete process.env.HOLOTYPE_FIXTURE_VARIANT;
+      expect(loadConfig().fixtureVariant).toBeNull();
+    } finally {
+      if (previous === undefined) delete process.env.HOLOTYPE_FIXTURE_VARIANT;
+      else process.env.HOLOTYPE_FIXTURE_VARIANT = previous;
+    }
+  });
+
   it('treats whitespace-only values as unset', () => {
     const config = loadConfig({
       COINGECKO_API_KEY: '   ',
