@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# Install with: git config core.hooksPath .githooks
+set -euo pipefail
+bash scripts/scan-secrets.sh

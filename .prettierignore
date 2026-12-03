@@ -2,3 +2,6 @@
 node_modules
 package-lock.json
 src/lib/coingecko/fixtures
+
+# rewritten by `next dev` and `next build`; its formatting is not ours to own
+tsconfig.json

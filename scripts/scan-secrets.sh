@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Fails if anything that looks like a credential is tracked by git.
 # Leaked keys disqualify a hackathon submission, so this runs in CI and
-# as a pre-commit hook (see docs/CONTRIBUTING.md).
+# as a pre-commit hook (see CONTRIBUTING.md).
 set -euo pipefail
 
 patterns=(
