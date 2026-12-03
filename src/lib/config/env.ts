@@ -33,6 +33,21 @@ export interface AppConfig {
 /** A source of environment variables. Plain record so tests can pass a literal. */
 export type EnvLike = Record<string, string | undefined>;
 
+/**
+ * The live environment, read in a way a bundler cannot snapshot.
+ *
+ * Next.js's production bundler statically replaces `process.env` references in server code with
+ * the values present when `next build` ran. For a configuration object that is the wrong
+ * behaviour: a built image would carry its build machine's settings for ever and silently ignore
+ * the API key, store and anchor mode it was actually started with. Reaching the same object
+ * through `globalThis` leaves nothing for the bundler to inline, so the values are read when a
+ * capture runs. Verified against a production build, not assumed.
+ */
+function runtimeEnv(): EnvLike {
+  const host = globalThis as { process?: { env?: EnvLike } };
+  return host.process?.env ?? {};
+}
+
 export type StoreKind = 'memory' | 'file' | 'postgres';
 export type AnchorMode = 'memo' | 'none';
 
@@ -78,7 +93,7 @@ function readOptional(raw: string | undefined): string | null {
  * DSN, memo anchoring with no signing key — rather than failing later inside a capture, where the
  * cause would be buried in a source-call error.
  */
-export function loadConfig(env: EnvLike = process.env): AppConfig {
+export function loadConfig(env: EnvLike = runtimeEnv()): AppConfig {
   const dataSource = readOneOf<DataSource>(
     env.HOLOTYPE_DATA_SOURCE,
     ['live', 'fixture'],
