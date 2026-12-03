@@ -1,0 +1,155 @@
+import type { DataSource, SolanaCluster } from '@/lib/record/types';
+
+/**
+ * Everything the application reads from the environment, resolved once and validated.
+ *
+ * Defaults are chosen so that a clone with no `.env.local` at all still runs end to end: fixture
+ * data, file storage, no anchoring. That is what makes the project reviewable by someone who has
+ * no CoinGecko key and no funded Solana keypair.
+ */
+export interface AppConfig {
+  dataSource: DataSource;
+  /**
+   * Which synthetic fixture variant a fixture capture serves, or `null` for the default.
+   *
+   * Both the CoinGecko source and the mint reader read this, so market data and chain facts in a
+   * fixture record always describe the same moment. Serving `day-11` market data beside `day-02`
+   * chain facts would produce a record that never existed.
+   */
+  fixtureVariant: string | null;
+  coingecko: { apiKey: string | null; baseUrl: string };
+  store: StoreKind;
+  databaseUrl: string | null;
+  anchor: {
+    mode: AnchorMode;
+    cluster: SolanaCluster;
+    rpcUrl: string;
+    secretKeyBase58: string | null;
+  };
+  /** Public origin used to build citation and verify links. No trailing slash. */
+  baseUrl: string;
+}
+
+/** A source of environment variables. Plain record so tests can pass a literal. */
+export type EnvLike = Record<string, string | undefined>;
+
+export type StoreKind = 'memory' | 'file' | 'postgres';
+export type AnchorMode = 'memo' | 'none';
+
+/** Thrown when the environment asks for something it has not supplied the means to do. */
+export class ConfigError extends Error {
+  constructor(message: string) {
+    super(message);
+    this.name = 'ConfigError';
+  }
+}
+
+const DEFAULT_COINGECKO_BASE_URL = 'https://pro-api.coingecko.com/api/v3';
+const DEFAULT_BASE_URL = 'http://localhost:3000';
+
+const CLUSTER_RPC_URLS: Record<SolanaCluster, string> = {
+  'mainnet-beta': 'https://api.mainnet-beta.solana.com',
+  devnet: 'https://api.devnet.solana.com',
+  testnet: 'https://api.testnet.solana.com',
+  localnet: 'http://127.0.0.1:8899',
+};
+
+function readOneOf<T extends string>(
+  raw: string | undefined,
+  allowed: readonly T[],
+  fallback: T,
+  name: string,
+): T {
+  if (raw === undefined || raw.trim() === '') return fallback;
+  const value = raw.trim();
+  if ((allowed as readonly string[]).includes(value)) return value as T;
+  throw new ConfigError(`${name} must be one of ${allowed.join(', ')} — got "${value}".`);
+}
+
+function readOptional(raw: string | undefined): string | null {
+  const value = raw?.trim();
+  return value === undefined || value === '' ? null : value;
+}
+
+/**
+ * Resolve and validate configuration.
+ *
+ * Fails loudly on a combination that cannot work — `live` data with no API key, Postgres with no
+ * DSN, memo anchoring with no signing key — rather than failing later inside a capture, where the
+ * cause would be buried in a source-call error.
+ */
+export function loadConfig(env: EnvLike = process.env): AppConfig {
+  const dataSource = readOneOf<DataSource>(
+    env.HOLOTYPE_DATA_SOURCE,
+    ['live', 'fixture'],
+    'fixture',
+    'HOLOTYPE_DATA_SOURCE',
+  );
+  const apiKey = readOptional(env.COINGECKO_API_KEY);
+  if (dataSource === 'live' && apiKey === null) {
+    throw new ConfigError(
+      'HOLOTYPE_DATA_SOURCE=live needs COINGECKO_API_KEY. Set the key, or use the fixture source.',
+    );
+  }
+
+  const store = readOneOf<StoreKind>(
+    env.HOLOTYPE_STORE,
+    ['memory', 'file', 'postgres'],
+    'file',
+    'HOLOTYPE_STORE',
+  );
+  const databaseUrl = readOptional(env.DATABASE_URL);
+  if (store === 'postgres' && databaseUrl === null) {
+    throw new ConfigError('HOLOTYPE_STORE=postgres needs DATABASE_URL.');
+  }
+
+  const mode = readOneOf<AnchorMode>(
+    env.HOLOTYPE_ANCHOR_MODE,
+    ['memo', 'none'],
+    'none',
+    'HOLOTYPE_ANCHOR_MODE',
+  );
+  const cluster = readOneOf<SolanaCluster>(
+    env.SOLANA_CLUSTER,
+    ['mainnet-beta', 'devnet', 'testnet', 'localnet'],
+    'devnet',
+    'SOLANA_CLUSTER',
+  );
+  const secretKeyBase58 = readOptional(env.SOLANA_ANCHOR_SECRET_KEY);
+  if (mode === 'memo' && secretKeyBase58 === null) {
+    throw new ConfigError(
+      'HOLOTYPE_ANCHOR_MODE=memo needs SOLANA_ANCHOR_SECRET_KEY to sign the anchor transaction.',
+    );
+  }
+
+  return {
+    dataSource,
+    fixtureVariant: readOptional(env.HOLOTYPE_FIXTURE_VARIANT),
+    coingecko: {
+      apiKey,
+      baseUrl: readOptional(env.COINGECKO_API_BASE_URL) ?? DEFAULT_COINGECKO_BASE_URL,
+    },
+    store,
+    databaseUrl,
+    anchor: {
+      mode,
+      cluster,
+      rpcUrl: readOptional(env.SOLANA_RPC_URL) ?? CLUSTER_RPC_URLS[cluster],
+      secretKeyBase58,
+    },
+    baseUrl: (readOptional(env.NEXT_PUBLIC_BASE_URL) ?? DEFAULT_BASE_URL).replace(/\/+$/, ''),
+  };
+}
+
+let cached: AppConfig | null = null;
+
+/** The process-wide configuration, resolved on first use. */
+export function getConfig(): AppConfig {
+  cached ??= loadConfig();
+  return cached;
+}
+
+/** Drop the cached configuration. For tests only. */
+export function resetConfigCache(): void {
+  cached = null;
+}
