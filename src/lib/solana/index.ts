@@ -84,15 +84,23 @@ export function createMintReader(config: {
   dataSource: 'live' | 'fixture';
   rpcUrl?: string;
   variant?: string;
+  /**
+   * Injectable clock, forwarded to the reader so a capture's `fetchedAt` is assertable.
+   *
+   * Without this the mint read stamps itself from the wall clock while the rest of a capture
+   * honours the caller's clock, which leaves a record that cannot be reproduced byte for byte
+   * even from identical inputs.
+   */
+  now?: () => Date;
 }): MintReader {
   if (config.dataSource === 'fixture') {
-    return new FixtureMintReader({ variant: config.variant });
+    return new FixtureMintReader({ variant: config.variant, now: config.now });
   }
   const rpcUrl = config.rpcUrl;
   if (rpcUrl === undefined || rpcUrl.trim().length === 0) {
     throw new Error('A live mint reader needs an rpcUrl');
   }
-  return new RpcMintReader({ rpcUrl });
+  return new RpcMintReader({ rpcUrl, now: config.now });
 }
 
 /**
