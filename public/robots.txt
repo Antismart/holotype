@@ -1,0 +1,3 @@
+# Holotype record pages are public evidence and are meant to be indexed and cited.
+User-agent: *
+Allow: /

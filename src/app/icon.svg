@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="Holotype">
+  <rect width="32" height="32" fill="#faf8f4" />
+  <rect x="2.5" y="2.5" width="27" height="27" fill="none" stroke="#1d4e4a" stroke-width="1" />
+  <path
+    d="M10 8.5v15M22 8.5v15M10 16h12"
+    fill="none"
+    stroke="#1d4e4a"
+    stroke-width="2.5"
+    stroke-linecap="square"
+  />
+</svg>
