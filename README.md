@@ -63,37 +63,67 @@ Two properties make it worth the trouble:
 
 ## Quick start
 
-No CoinGecko key and no funded Solana keypair are needed to run the whole application. It ships
-with a fixture data source and a no-op anchorer so the product is reviewable out of the box.
+Captures hit the real CoinGecko API by default. You need an API key; the hackathon's
+complimentary Analyst key works.
 
 ```bash
 npm install
-cp .env.example .env.local     # optional: the defaults already work
-npm run dev                    # http://localhost:3000
+cp .env.example .env.local
 ```
 
-To run against the real API and a real cluster, set these in `.env.local`:
+Then open `.env.local` and set your key:
 
 ```bash
-HOLOTYPE_DATA_SOURCE=live
-COINGECKO_API_KEY=...          # server-side only; never exposed to the browser
+COINGECKO_API_KEY=CG-your-key-here    # server-side only, never sent to the browser
+```
+
+```bash
+npm run dev                           # http://localhost:3000
+```
+
+Paste any Solana mint address and you get a record. `.env.local` is in `.gitignore`, so the key
+cannot be committed, and `npm run scan:secrets` fails the build if a key ever reaches a tracked
+file.
+
+Starting without a key does not silently fall back to synthetic data — it stops and tells you the
+two ways forward, because a record that quietly contained invented numbers would be worse than no
+record at all.
+
+### Running without a key
+
+To look around with no CoinGecko account, opt into the bundled synthetic specimen explicitly:
+
+```bash
+HOLOTYPE_DATA_SOURCE=fixture npm run dev
+```
+
+Records captured this way carry `dataSource: "fixture"` **inside the hashed bytes**, so the label
+cannot be stripped from a published record without breaking its verification. They are not market
+data and must never be shown as such.
+
+The specimen exists in two variants so the diff has something to show — the same token before and
+after its liquidity collapsed. Capture one, then the other, then compare them:
+
+```bash
+HOLOTYPE_DATA_SOURCE=fixture HOLOTYPE_FIXTURE_VARIANT=day-02 npm run dev   # before
+HOLOTYPE_DATA_SOURCE=fixture HOLOTYPE_FIXTURE_VARIANT=day-11 npm run dev   # after
+```
+
+The variant feeds both the market data and the chain facts, so each record describes one coherent
+moment rather than a mixture of two.
+
+### Anchoring on Solana
+
+Anchoring is off until you give it a funded keypair, and records say so rather than implying a
+transaction exists:
+
+```bash
 HOLOTYPE_ANCHOR_MODE=memo
 SOLANA_CLUSTER=devnet
-SOLANA_ANCHOR_SECRET_KEY=...   # fee payer, kept minimally funded
+SOLANA_ANCHOR_SECRET_KEY=...          # fee payer, kept minimally funded, rotated before mainnet
 ```
 
 Every switch is documented in [`.env.example`](.env.example).
-
-The bundled specimen exists in two variants so there is something to diff. Capture one, switch
-`HOLOTYPE_FIXTURE_VARIANT` to the other, capture again, and compare the two records:
-
-```bash
-HOLOTYPE_FIXTURE_VARIANT=day-02 npm run dev   # before the liquidity went
-HOLOTYPE_FIXTURE_VARIANT=day-11 npm run dev   # after
-```
-
-The variant feeds both the market data and the chain facts, so the two records describe two real
-moments rather than a mixture of them.
 
 ## Verifying a record
 
@@ -278,8 +308,9 @@ This is a hackathon build for the Long Tail hackathon (Analytics, data and media
 from scratch on 1 December 2026 with no pre-existing codebase, targeting submission on 13 December
 ahead of the 15 December deadline. Stated plainly:
 
-- **The default data source is synthetic fixtures.** The live CoinGecko client is implemented but
-  has not been exercised against the real API from this environment.
+- **Live CoinGecko data is the default, and the client has not yet been exercised against the real
+  API.** Fixtures are an explicit opt-in. Plan-tier annotations on the endpoints are our reading of
+  the plan matrix, not a tested result.
 - **Anchoring defaults to off.** The memo anchorer is implemented; it has not been run against a
   cluster.
 - **Top-holder lists are capped at 40 entries** by the upstream API on Solana. Records say so

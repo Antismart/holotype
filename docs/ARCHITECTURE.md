@@ -31,7 +31,9 @@ so run `npm run verify` rather than trusting a count written here.
 
 What "landed" does not mean, and these matter before quoting this document:
 
-- The default data source is `fixture` — checked-in synthetic data, not the CoinGecko API. A
+- The default data source is `live` — the CoinGecko API. `fixture` serves checked-in synthetic
+  data and must be opted into explicitly; starting with no API key fails with an error naming both
+  options rather than falling back. A
   clone with no `.env.local` runs on fixtures by design, and `capture.dataSource` says so in
   every record it produces.
 - **Live CoinGecko calls against the Pro API are unverified from this codebase.** The client

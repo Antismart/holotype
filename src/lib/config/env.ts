@@ -94,16 +94,24 @@ function readOptional(raw: string | undefined): string | null {
  * cause would be buried in a source-call error.
  */
 export function loadConfig(env: EnvLike = runtimeEnv()): AppConfig {
+  // Live is the default on purpose. Records are claims about a real token at a real moment, so
+  // serving synthetic data must be something a person chose, never something they got by not
+  // configuring anything. Running on fixtures is a one-word opt-in and the choice is recorded
+  // inside every record's hash.
   const dataSource = readOneOf<DataSource>(
     env.HOLOTYPE_DATA_SOURCE,
     ['live', 'fixture'],
-    'fixture',
+    'live',
     'HOLOTYPE_DATA_SOURCE',
   );
   const apiKey = readOptional(env.COINGECKO_API_KEY);
   if (dataSource === 'live' && apiKey === null) {
     throw new ConfigError(
-      'HOLOTYPE_DATA_SOURCE=live needs COINGECKO_API_KEY. Set the key, or use the fixture source.',
+      'No COINGECKO_API_KEY is set, so captures cannot reach the CoinGecko API.\n' +
+        '  To capture real tokens: put COINGECKO_API_KEY=<your key> in .env.local.\n' +
+        '  To explore without a key: set HOLOTYPE_DATA_SOURCE=fixture, which serves the\n' +
+        '  checked-in synthetic specimen. Records captured that way are labelled\n' +
+        '  dataSource: "fixture" and must never be presented as real market data.',
     );
   }
 

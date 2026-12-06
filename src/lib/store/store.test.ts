@@ -21,7 +21,7 @@ async function makeRecord(variant: string, at: string, entropy: string): Promise
   return captureToken(
     { mint: FIXTURE_MINT },
     {
-      config: loadConfig({ HOLOTYPE_STORE: 'memory' }),
+      config: loadConfig({ HOLOTYPE_STORE: 'memory', HOLOTYPE_DATA_SOURCE: 'fixture' }),
       store: new MemoryRecordStore(),
       now: () => new Date(at),
       fixtureVariant: variant,

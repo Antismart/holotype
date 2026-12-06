@@ -12,7 +12,10 @@ import { CaptureError } from './errors';
 const FIXTURE_MINT = FIXTURE_MINTS[0] as string;
 
 function fixtureConfig(overrides: Partial<AppConfig> = {}): AppConfig {
-  return { ...loadConfig({ HOLOTYPE_STORE: 'memory' }), ...overrides };
+  return {
+    ...loadConfig({ HOLOTYPE_STORE: 'memory', HOLOTYPE_DATA_SOURCE: 'fixture' }),
+    ...overrides,
+  };
 }
 
 async function capture(variant: string, at: string) {
