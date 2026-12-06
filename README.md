@@ -24,6 +24,18 @@ Holotype captures that state, writes it down in a fixed format, hashes it, and a
 Solana. The record can then be read, cited, re-captured, diffed against the new capture, and
 verified by a stranger who trusts neither the writer nor us.
 
+## What it looks like
+
+A record, the two-record diff, and verification passing in the browser. All four are of the
+running application on the bundled specimen; the data is synthetic and labelled as such.
+
+|                                                                                                                              |                                                                                                         |
+| ---------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
+| ![A Holotype record page](docs/screenshots/01-record.png)                                                                    | ![Two records compared](docs/screenshots/02-compare.png)                                                |
+| **A record.** Catalogue number, capture time, and every section traced to a named source call.                               | **The diff.** Eight observations, nineteen fields. Pool reserve down 96.0%, the mint authority cleared. |
+| ![Verification passing](docs/screenshots/03-verify.png)                                                                      | ![The capture form](docs/screenshots/04-capture.png)                                                    |
+| **Verification.** The SHA-256 is recomputed in the browser; what a match does and does not prove is stated above the result. | **Capture.** One input: a Solana mint.                                                                  |
+
 ## What a record is
 
 One record is a single JSON document, schema `holotype.record.v1`, carrying:
@@ -164,6 +176,71 @@ a real record, and the chain can be unreachable for reasons that have nothing to
 Deeper detail: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md). The three-minute demo and its rules:
 [`docs/DEMO.md`](docs/DEMO.md).
 
+## How CoinGecko API is used
+
+CoinGecko is the subject of the product, not a price feed behind it. A record _is_ what CoinGecko
+reported about a token at one moment, written down in a fixed form. Remove the API and there is
+nothing to preserve.
+
+Every capture issues eight CoinGecko calls, declared in one table in
+[`src/lib/coingecko/endpoints.ts`](src/lib/coingecko/endpoints.ts):
+
+| Source-call key                 | Endpoint                                                 | What it fills in the record                              |
+| ------------------------------- | -------------------------------------------------------- | -------------------------------------------------------- |
+| `onchain.token_data`            | `/onchain/networks/solana/tokens/{mint}`                 | Price, FDV, market cap, 24h volume, total reserve        |
+| `onchain.token_info`            | `/onchain/networks/solana/tokens/{mint}/info`            | Name, symbol, socials, description, GT score             |
+| `onchain.top_pools`             | `/onchain/networks/solana/tokens/{mint}/pools`           | Every listed pool with DEX, reserve and volume           |
+| `onchain.top_holders`           | `/onchain/networks/solana/tokens/{mint}/top_holders`     | Top holders with share, and the top-10 concentration     |
+| `onchain.holders_chart`         | `/onchain/networks/solana/tokens/{mint}/holders_chart`   | Holder count over time                                   |
+| `onchain.trades`                | `/onchain/networks/solana/tokens/{mint}/trades`          | Recent trades                                            |
+| `onchain.pool_liquidity_events` | `/onchain/networks/solana/pools/{pool}/liquidity_events` | Liquidity added to and removed from the leading pool     |
+| `coins.data`                    | `/coins/{id}`                                            | Listed-coin data, only when the token has a CoinGecko id |
+
+Three things about how they are used, rather than merely called:
+
+- **Every call is recorded, including the ones that fail.** Each appears in the record's
+  `capture.sources` with its status, HTTP code, reason and duration. A reader can tell "the holder
+  endpoint returned 404" from "this token has no holders", which a dashboard cannot.
+- **Partial failure is normal and survivable.** One endpoint failing never fails a capture; the
+  affected fields are `null` and the reason travels with the record.
+- **The answers are frozen, not just displayed.** The responses are normalised into a schema,
+  canonicalised to RFC 8785 and hashed, so what CoinGecko said at that moment stays checkable
+  after the live endpoints have moved on.
+
+The key is sent in the `x-cg-pro-api-key` header, never a query string, and is redacted from every
+endpoint string and error message before it can reach a stored record.
+
+Plan tiers are annotated per endpoint in that file, but treat them as unverified: they reflect our
+reading of the plan matrix, not a tested result. The complimentary hackathon key is an Analyst
+plan, and which of the holder and liquidity-event endpoints it covers is one of the first things a
+live run will settle.
+
+## How Solana is used
+
+Solana is what makes a record checkable by someone who does not trust us. Remove it and the
+central claim, "unchanged since capture", collapses into "take our word for it".
+
+**Reading on-chain state.** Every capture reads the mint account over JSON-RPC
+(`getAccountInfo`) and parses it from its raw 82 bytes rather than a node's convenience format —
+[`src/lib/solana/mint-reader.ts`](src/lib/solana/mint-reader.ts), offsets documented in a table.
+That yields mint authority, freeze authority, supply and decimals: facts no API can soften, and
+the ones that answer "can more of this be minted?" The read is recorded as a ninth source call,
+`solana.mint_account`, so it is held to the same standard as the CoinGecko calls. A revoked
+authority and an unreadable account are deliberately different outcomes — one is `null`, the other
+is an error — because collapsing them would make a much stronger claim than the data supports.
+
+**Writing the proof.** The record's SHA-256 is written into an SPL Memo transaction as
+`holotype:v1:<hash>` ([`src/lib/solana/anchor.ts`](src/lib/solana/anchor.ts)). The chain then holds
+a timestamped commitment to the exact bytes, made by a key, at a slot.
+
+**Verification without a wallet.** `/verify` recomputes the hash in the browser and reads the memo
+back off the transaction ([`src/lib/solana/verify.ts`](src/lib/solana/verify.ts)), distinguishing
+transaction-not-found, memo-absent, hash-mismatch and match. No wallet, no extension, no account.
+
+Anchoring defaults to off (`HOLOTYPE_ANCHOR_MODE=none`) so the project runs without a funded
+keypair; when off, records say so rather than implying a transaction exists. Nothing has yet been
+broadcast to a cluster from this codebase.
+
 ## Scripts
 
 | Command                | What it does                                                  |
@@ -197,8 +274,9 @@ pre-commit hook.
 
 ## Status and known limits
 
-This is a hackathon build, day 3 of a two-week plan, targeting submission on 13 December 2026 ahead
-of the 15 December deadline. Stated plainly:
+This is a hackathon build for the Long Tail hackathon (Analytics, data and media track), started
+from scratch on 1 December 2026 with no pre-existing codebase, targeting submission on 13 December
+ahead of the 15 December deadline. Stated plainly:
 
 - **The default data source is synthetic fixtures.** The live CoinGecko client is implemented but
   has not been exercised against the real API from this environment.
