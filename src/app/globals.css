@@ -466,7 +466,14 @@ hr {
 }
 
 .specimen-head__cell > .value {
+  display: block;
   font-size: var(--size-meta);
+}
+
+/* Without this the catalogue number and the capture time run together as one string. */
+.specimen-head__cell > .note {
+  display: block;
+  margin-top: var(--space-1);
 }
 
 .section {

@@ -125,6 +125,24 @@ export function formatTokenAmount(
 }
 
 /**
+ * Format a fractional number with enough decimals to stay meaningful.
+ *
+ * Two decimals is wrong for this product. Long-tail token prices are routinely far below a cent,
+ * so a fixed scale rendered a price of 0.0041 falling to 0.00016 as "0.00" changing to "0.00"
+ * beside a -96.1% delta: the table contradicting itself, and a reader seeing a zero where the
+ * figure is not zero. Below 1 the scale follows the magnitude instead, keeping roughly three
+ * significant figures, and very small values fall back to exponential rather than rounding away.
+ */
+function formatFractional(value: number): string {
+  const magnitude = Math.abs(value);
+  if (magnitude >= 1) return formatNumber(value, 2);
+  if (magnitude === 0) return '0';
+  if (magnitude < 1e-9) return value.toExponential(2);
+  const decimals = Math.min(12, Math.ceil(-Math.log10(magnitude)) + 2);
+  return formatNumber(value, decimals);
+}
+
+/**
  * Renders a diff's `before`/`after` value for the comparison table.
  *
  * Keeps the distinction between absent and zero visible: `null` becomes the words `not present`,
@@ -134,7 +152,7 @@ export function formatDiffValue(value: unknown): string {
   if (value === null || value === undefined) return 'not present';
   if (typeof value === 'number') {
     if (!Number.isFinite(value)) return String(value);
-    return Number.isInteger(value) ? formatCountValue(value) : formatNumber(value, 2);
+    return Number.isInteger(value) ? formatCountValue(value) : formatFractional(value);
   }
   if (typeof value === 'boolean') return value ? 'true' : 'false';
   if (typeof value === 'string') return value === '' ? 'empty string' : value;

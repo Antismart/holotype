@@ -7,6 +7,9 @@ import type { TokenRecord } from '@/lib/record/types';
  * one that was hashed, and falls back to the fixed provider credit on screens that are not about
  * a single record (the home page, the verify form before a record is loaded).
  */
+/** The credit sentence this component renders. Kept here so duplicates can be detected. */
+const CREDIT_SENTENCE = 'Data provided by CoinGecko';
+
 export function Attribution({
   attribution,
   inline = false,
@@ -17,7 +20,12 @@ export function Attribution({
   note?: string;
 }) {
   const url = attribution?.url ?? 'https://www.coingecko.com';
-  const recordNote = attribution?.note;
+  // The record's own attribution note is usually the credit sentence this component already
+  // renders, so printing both showed "Data provided by CoinGecko" twice in a row. Show the note
+  // only when it adds something the credit line does not already say.
+  const trimmedRecordNote = attribution?.note?.trim();
+  const recordNote =
+    trimmedRecordNote && trimmedRecordNote !== CREDIT_SENTENCE ? trimmedRecordNote : undefined;
   return (
     <div className={inline ? 'attribution attribution--inline' : 'attribution'}>
       <span>
