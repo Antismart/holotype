@@ -56,6 +56,66 @@ These are not stylistic preferences. Breaking one of them is worse than a weaker
    CoinGecko faithfully. Saying this costs eight seconds and buys the rest of the pitch its
    credibility.
 
+## Running the capture loop
+
+The hero token has to be recorded while it collapses; it cannot be found afterwards, because the
+"before" state is exactly what stops being available. `scripts/watch-launches.mjs` keeps that
+recording running.
+
+```bash
+npm run watch:discover   # add new pumpswap launches to the watchlist
+npm run watch:capture    # capture a record for every watched token
+npm run watch            # both, in that order
+npm run watch:report     # which watched tokens have fallen the furthest
+```
+
+The watchlist lives at `.holotype/watchlist.json` and is not committed.
+
+### What it selects, and why that is honest
+
+Tokens are chosen before anyone can know what they will do, on age and starting liquidity alone:
+
+| Setting                 | Default | Meaning                                          |
+| ----------------------- | ------- | ------------------------------------------------ |
+| `WATCH_MIN_RESERVE_USD` | 5000    | Ignore pools that never had meaningful liquidity |
+| `WATCH_MAX_AGE_HOURS`   | 24      | Only pools created in the last day               |
+| `WATCH_MAX_TOKENS`      | 50      | Stop adding once the watchlist is this large     |
+| `WATCH_PAGES`           | 3       | Megafilter pages to scan, 20 pools each          |
+
+Nothing is staged, nothing is excluded after the fact, and every record is a real capture made
+before the outcome was known. If none of the watched tokens collapses, that is the result and the
+fallback below applies — do not go looking for a token that already died and present it as though
+it had been watched.
+
+### Scheduling it
+
+Every six hours gives a finer diff than daily and costs about 1,800 calls a day against a 500,000
+credit budget. On macOS, `crontab -e`:
+
+```cron
+0 */6 * * * cd /path/to/holotype && /usr/local/bin/node scripts/watch-launches.mjs >> .holotype/watch.log 2>&1
+```
+
+Two dependencies worth settling early:
+
+- **A Holotype instance must be reachable** at `HOLOTYPE_URL` (default `http://localhost:3000`).
+  A laptop that sleeps will miss runs, so a deployed instance is more reliable than a local one,
+  and the submission needs a live URL anyway.
+- **The store must persist.** The file store is fine locally; a serverless deployment needs the
+  Postgres backend, or captures will be written somewhere that does not survive.
+
+### Reading the report
+
+`npm run watch:report` ranks watched tokens by the fall in total pool liquidity between their
+first and latest capture, and prints a `/compare` link for each.
+
+Figures marked `*` are summed from the pools in the record, because CoinGecko publishes no total
+reserve for a token this new. The records themselves report the total as unavailable rather than
+as a number; the sum exists only to rank candidates, and no record ever shows a derived figure as
+a reported one.
+
+Read the top candidate's compare page before building the demo on it.
+
 ## Choosing the hero token honestly
 
 The demo needs a token that collapsed inside the hackathon window. We cannot arrange that and must

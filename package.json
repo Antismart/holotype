@@ -18,7 +18,11 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "scan:secrets": "bash scripts/scan-secrets.sh",
-    "verify": "npm run format:check && npm run typecheck && npm run test && npm run scan:secrets"
+    "verify": "npm run format:check && npm run typecheck && npm run test && npm run scan:secrets",
+    "watch": "node scripts/watch-launches.mjs",
+    "watch:discover": "node scripts/watch-launches.mjs discover",
+    "watch:capture": "node scripts/watch-launches.mjs capture",
+    "watch:report": "node scripts/watch-launches.mjs report"
   },
   "dependencies": {
     "@solana/web3.js": "^3.2.1",
