@@ -45,6 +45,15 @@ export const DEFAULT_NETWORK = 'solana';
 /** The header the API key is sent in. Deliberately the only place the key appears. */
 export const API_KEY_HEADER = 'x-cg-pro-api-key';
 
+/**
+ * The header a CoinGecko Demo key is sent in, with its matching base URL.
+ *
+ * Kept here so the pairing is documented in one place: a Demo key sent to the Pro host, or a Pro
+ * key sent to the public host, fails with an unhelpful 401 that looks like a bad key.
+ */
+export const DEMO_API_KEY_HEADER = 'x-cg-demo-api-key';
+export const DEMO_BASE_URL = 'https://api.coingecko.com/api/v3';
+
 /** What a redacted secret is replaced with, in endpoints and in error text. */
 export const REDACTED = '[redacted]';
 
@@ -70,6 +79,11 @@ export type SleepFn = (ms: number) => Promise<void>;
 export interface CoinGeckoClientOptions {
   /** The CoinGecko Pro API key. Sent as a header; never logged, never put in a URL. */
   apiKey: string;
+  /**
+   * Header the key is sent in. Defaults to {@link API_KEY_HEADER}, which is what a Pro or
+   * Analyst key uses; a Demo key uses {@link DEMO_API_KEY_HEADER} and {@link DEMO_BASE_URL}.
+   */
+  apiKeyHeader?: string;
   /** API base, no trailing slash needed. Defaults to {@link DEFAULT_BASE_URL}. */
   baseUrl?: string;
   /** On-chain network slug. Defaults to `solana`. */
@@ -181,6 +195,7 @@ export class CoinGeckoClient implements TokenSource {
   private readonly sleep: SleepFn;
   private readonly random: () => number;
   private readonly concurrency: number;
+  private readonly apiKeyHeader: string;
   private readonly backoffBaseMs: number;
   private readonly backoffCapMs: number;
 
@@ -188,6 +203,7 @@ export class CoinGeckoClient implements TokenSource {
     if (!options.apiKey) throw new Error('CoinGeckoClient requires an apiKey');
     this.apiKey = options.apiKey;
     this.baseUrl = (options.baseUrl ?? DEFAULT_BASE_URL).replace(/\/+$/, '');
+    this.apiKeyHeader = options.apiKeyHeader?.trim() || API_KEY_HEADER;
     this.network = options.network ?? DEFAULT_NETWORK;
     this.fetchImpl = options.fetchImpl ?? globalThis.fetch;
     this.maxRetries = options.maxRetries ?? 2;
@@ -386,7 +402,7 @@ export class CoinGeckoClient implements TokenSource {
     try {
       const response = await this.fetchImpl(url, {
         method: 'GET',
-        headers: { [API_KEY_HEADER]: this.apiKey, accept: 'application/json' },
+        headers: { [this.apiKeyHeader]: this.apiKey, accept: 'application/json' },
         signal: controller.signal,
       });
 

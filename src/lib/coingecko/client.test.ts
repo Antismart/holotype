@@ -600,3 +600,65 @@ describe('reading the dependent inputs out of a response', () => {
     expect(readTopPoolAddress(null, 'solana')).toBeNull();
   });
 });
+
+describe('the header the key is sent in', () => {
+  it('defaults to the Pro/Analyst header', async () => {
+    const seen: Array<Record<string, string>> = [];
+    const fetchImpl = (async (_url: string, init?: RequestInit) => {
+      seen.push((init?.headers ?? {}) as Record<string, string>);
+      return new Response('{}', { status: 200, headers: { 'content-type': 'application/json' } });
+    }) as unknown as typeof fetch;
+
+    const client = new CoinGeckoClient({ apiKey: 'CG-secret', fetchImpl, maxRetries: 0 });
+    await client.fetchTokenBundle('So11111111111111111111111111111111111111112');
+
+    expect(seen.length).toBeGreaterThan(0);
+    for (const headers of seen) {
+      expect(headers['x-cg-pro-api-key']).toBe('CG-secret');
+      expect(headers['x-cg-demo-api-key']).toBeUndefined();
+    }
+  });
+
+  it('uses a configured header instead, for a Demo key', async () => {
+    const seen: Array<Record<string, string>> = [];
+    const fetchImpl = (async (_url: string, init?: RequestInit) => {
+      seen.push((init?.headers ?? {}) as Record<string, string>);
+      return new Response('{}', { status: 200, headers: { 'content-type': 'application/json' } });
+    }) as unknown as typeof fetch;
+
+    const client = new CoinGeckoClient({
+      apiKey: 'CG-demo-secret',
+      apiKeyHeader: 'x-cg-demo-api-key',
+      baseUrl: 'https://api.coingecko.com/api/v3',
+      fetchImpl,
+      maxRetries: 0,
+    });
+    await client.fetchTokenBundle('So11111111111111111111111111111111111111112');
+
+    expect(seen.length).toBeGreaterThan(0);
+    for (const headers of seen) {
+      expect(headers['x-cg-demo-api-key']).toBe('CG-demo-secret');
+      expect(headers['x-cg-pro-api-key']).toBeUndefined();
+    }
+  });
+
+  it('keeps the key out of the URL whichever header is used', async () => {
+    const urls: string[] = [];
+    const fetchImpl = (async (url: string) => {
+      urls.push(String(url));
+      return new Response('{}', { status: 200, headers: { 'content-type': 'application/json' } });
+    }) as unknown as typeof fetch;
+
+    const client = new CoinGeckoClient({
+      apiKey: 'CG-demo-secret',
+      apiKeyHeader: 'x-cg-demo-api-key',
+      fetchImpl,
+      maxRetries: 0,
+    });
+    const bundle = await client.fetchTokenBundle('So11111111111111111111111111111111111111112');
+
+    expect(urls.length).toBeGreaterThan(0);
+    for (const url of urls) expect(url).not.toContain('CG-demo-secret');
+    expect(JSON.stringify(bundle)).not.toContain('CG-demo-secret');
+  });
+});

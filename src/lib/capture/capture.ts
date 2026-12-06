@@ -57,6 +57,7 @@ export async function captureToken(
     dataSource: config.dataSource,
     apiKey: config.coingecko.apiKey ?? undefined,
     baseUrl: config.coingecko.baseUrl,
+    apiKeyHeader: config.coingecko.apiKeyHeader,
     variant: fixtureVariant,
   });
   const mintReader = createMintReader({

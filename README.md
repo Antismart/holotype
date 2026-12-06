@@ -85,6 +85,16 @@ Paste any Solana mint address and you get a record. `.env.local` is in `.gitigno
 cannot be committed, and `npm run scan:secrets` fails the build if a key ever reaches a tracked
 file.
 
+**If CoinGecko gave you a header name as well as a key**, check it matches. The defaults are the
+Pro/Analyst pairing, which is what the hackathon key uses. A Demo key needs both values changed,
+and the two must agree — a Demo key sent to the Pro host fails with a 401 that reads like a bad
+key:
+
+| Key type                | `COINGECKO_API_KEY_HEADER` | `COINGECKO_API_BASE_URL`               |
+| ----------------------- | -------------------------- | -------------------------------------- |
+| Pro / Analyst (default) | `x-cg-pro-api-key`         | `https://pro-api.coingecko.com/api/v3` |
+| Demo (free)             | `x-cg-demo-api-key`        | `https://api.coingecko.com/api/v3`     |
+
 Starting without a key does not silently fall back to synthetic data — it stops and tells you the
 two ways forward, because a record that quietly contained invented numbers would be worse than no
 record at all.

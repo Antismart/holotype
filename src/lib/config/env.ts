@@ -17,7 +17,7 @@ export interface AppConfig {
    * chain facts would produce a record that never existed.
    */
   fixtureVariant: string | null;
-  coingecko: { apiKey: string | null; baseUrl: string };
+  coingecko: { apiKey: string | null; baseUrl: string; apiKeyHeader: string };
   store: StoreKind;
   databaseUrl: string | null;
   anchor: {
@@ -60,6 +60,7 @@ export class ConfigError extends Error {
 }
 
 const DEFAULT_COINGECKO_BASE_URL = 'https://pro-api.coingecko.com/api/v3';
+const DEFAULT_COINGECKO_KEY_HEADER = 'x-cg-pro-api-key';
 const DEFAULT_BASE_URL = 'http://localhost:3000';
 
 const CLUSTER_RPC_URLS: Record<SolanaCluster, string> = {
@@ -151,6 +152,7 @@ export function loadConfig(env: EnvLike = runtimeEnv()): AppConfig {
     coingecko: {
       apiKey,
       baseUrl: readOptional(env.COINGECKO_API_BASE_URL) ?? DEFAULT_COINGECKO_BASE_URL,
+      apiKeyHeader: readOptional(env.COINGECKO_API_KEY_HEADER) ?? DEFAULT_COINGECKO_KEY_HEADER,
     },
     store,
     databaseUrl,

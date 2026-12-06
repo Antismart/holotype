@@ -89,6 +89,8 @@ export interface TokenSourceConfig {
   apiKey?: string;
   /** Override the API base, e.g. to point a test at a local server. */
   baseUrl?: string;
+  /** Override the header the key is sent in. Defaults to `x-cg-pro-api-key`. */
+  apiKeyHeader?: string;
   /** Which fixture variant to serve. Ignored for `live`. Defaults to the earlier capture. */
   variant?: string;
 }
@@ -109,7 +111,9 @@ export function createTokenSource(config: TokenSourceConfig): TokenSource {
       'createTokenSource({ dataSource: "live" }) requires an apiKey; set COINGECKO_API_KEY or use dataSource "fixture"',
     );
   }
-  return new CoinGeckoClient(
-    config.baseUrl ? { apiKey: config.apiKey, baseUrl: config.baseUrl } : { apiKey: config.apiKey },
-  );
+  return new CoinGeckoClient({
+    apiKey: config.apiKey,
+    ...(config.baseUrl ? { baseUrl: config.baseUrl } : {}),
+    ...(config.apiKeyHeader ? { apiKeyHeader: config.apiKeyHeader } : {}),
+  });
 }
