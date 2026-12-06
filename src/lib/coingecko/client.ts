@@ -160,6 +160,20 @@ export function createGate(limit: number): <T>(task: () => Promise<T>) => Promis
 }
 
 /** True for the only two classes of failure worth repeating: rate limiting and server faults. */
+/**
+ * Does a failure mean the upstream does not track this data, rather than that something broke?
+ *
+ * CoinGecko answers `400 Liquidity events are not tracked for this network or DEX` for pools on
+ * DEXes it does not index — on Solana, everything except pumpswap at the time of writing. That is
+ * a coverage fact, not a fault: nothing failed, retrying cannot help, and the data does not exist
+ * to be had. Recording it as an error would put a `source-call-failed` caveat on the majority of
+ * tokens and train a reader to ignore the one signal that is supposed to mean something went
+ * wrong.
+ */
+export function isNotTracked(status: number | null, error: string): boolean {
+  return status === 400 && /\bnot tracked\b/i.test(error);
+}
+
 export function isRetryableStatus(status: number): boolean {
   return status === 429 || (status >= 500 && status <= 599);
 }
@@ -372,6 +386,8 @@ export class CoinGeckoClient implements TokenSource {
       error: lastError,
       fetchedAt: this.now().toISOString(),
       durationMs: Math.max(0, this.now().getTime() - started),
+      // Not tracked upstream is a gap in coverage, not a failed call, and the record says so.
+      ...(isNotTracked(lastStatus, lastError) ? { skipped: true } : {}),
     };
   }
 

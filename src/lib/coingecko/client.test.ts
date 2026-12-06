@@ -4,6 +4,7 @@ import {
   API_KEY_HEADER,
   CoinGeckoClient,
   createGate,
+  isNotTracked,
   isRetryableStatus,
   readCoingeckoId,
   readTopPoolAddress,
@@ -660,5 +661,58 @@ describe('the header the key is sent in', () => {
     expect(urls.length).toBeGreaterThan(0);
     for (const url of urls) expect(url).not.toContain('CG-demo-secret');
     expect(JSON.stringify(bundle)).not.toContain('CG-demo-secret');
+  });
+});
+
+describe('data the upstream does not track', () => {
+  const notTracked = {
+    status: 400,
+    body: {
+      status: {
+        error_code: 400,
+        error_message: 'Liquidity events are not tracked for this network or DEX.',
+      },
+    },
+  };
+
+  it('records it as skipped, not as a failed call', async () => {
+    const fake = makeFetch({
+      ...DEFAULT_PLAN,
+      'onchain.pool_liquidity_events': [notTracked],
+    });
+    const client = new CoinGeckoClient({ apiKey: KEY, fetchImpl: fake.fetchImpl, maxRetries: 0 });
+    const bundle = await client.fetchTokenBundle(MINT);
+
+    // Every Raydium and Orca pool answers this way. Treating it as a failure would put a
+    // source-call-failed caveat on most records and devalue the one signal that should mean
+    // something actually went wrong.
+    expect(bundle.liquidityEvents.httpStatus).toBe(400);
+    expect(bundle.liquidityEvents.ok).toBe(false);
+    expect(bundle.liquidityEvents.skipped).toBe(true);
+    expect(bundle.liquidityEvents.error).toMatch(/not tracked/i);
+  });
+
+  it('still treats other 400s as real failures', async () => {
+    const fake = makeFetch({
+      ...DEFAULT_PLAN,
+      'onchain.pool_liquidity_events': [
+        { status: 400, body: { status: { error_message: 'Invalid pool address' } } },
+      ],
+    });
+    const client = new CoinGeckoClient({ apiKey: KEY, fetchImpl: fake.fetchImpl, maxRetries: 0 });
+    const bundle = await client.fetchTokenBundle(MINT);
+
+    expect(bundle.liquidityEvents.httpStatus).toBe(400);
+    expect(bundle.liquidityEvents.ok).toBe(false);
+    expect(bundle.liquidityEvents.skipped).toBeUndefined();
+  });
+
+  it('classifies by message and status together', () => {
+    expect(isNotTracked(400, 'Liquidity events are not tracked for this network or DEX.')).toBe(
+      true,
+    );
+    expect(isNotTracked(404, 'not tracked')).toBe(false);
+    expect(isNotTracked(400, 'Invalid pool address')).toBe(false);
+    expect(isNotTracked(null, 'not tracked')).toBe(false);
   });
 });
