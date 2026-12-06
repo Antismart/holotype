@@ -10,17 +10,18 @@ not yet a claim we can make.
 
 ## Status, stated first
 
-| Claim                                              | State                                                                                                                                                                                                                           |
-| -------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Records are canonicalised and hashed               | Implemented in `src/lib/record/canonical.ts`                                                                                                                                                                                    |
-| Hashes are anchored in an SPL Memo transaction     | `MemoAnchorer` and `verifyAnchor` are implemented in `src/lib/solana/` and unit-tested against an injected fake connection. **No transaction has been broadcast from this codebase.** `HOLOTYPE_ANCHOR_MODE` defaults to `none` |
-| The verify page recomputes the hash in the browser | Implemented in `src/app/verify/`. Not yet exercised against a real anchored record                                                                                                                                              |
-| Records contain live CoinGecko data                | **Default, but unproven.** `live` is the default source and starting without an API key is an error, not a fallback. The client has not yet been run against the real API, so no record in existence yet holds live data        |
-| zkFetch / zkTLS proof of origin                    | **Unbuilt and untested.** Nothing in `src/` refers to it. A week-2 stretch and the first item on the cut list                                                                                                                   |
-| SAS attestation                                    | **Unbuilt.** Nothing in `src/` refers to it. Second item on the cut list                                                                                                                                                        |
+| Claim                                              | State                                                                                                                                                                                                            |
+| -------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Records are canonicalised and hashed               | Implemented in `src/lib/record/canonical.ts`                                                                                                                                                                     |
+| Hashes are anchored in an SPL Memo transaction     | **Demonstrated on devnet.** A live capture was hashed, anchored and read back: signature `2LeJLndFdCEEEFsf…`, slot 530014454. Mainnet has not been used. `HOLOTYPE_ANCHOR_MODE` still defaults to `none`         |
+| The verify page recomputes the hash in the browser | Implemented in `src/app/verify/`, and exercised in the browser against a stored record. `verifyAnchor` has been run against a real devnet transaction, including the mismatch and missing-transaction branches   |
+| Records contain live CoinGecko data                | **Demonstrated.** A real pump.fun token was captured against the Pro API on an Analyst key: all eight calls returned 200, including top holders, the holders chart and pool liquidity events. Capture took 1.8 s |
+| zkFetch / zkTLS proof of origin                    | **Unbuilt and untested.** Nothing in `src/` refers to it. A week-2 stretch and the first item on the cut list                                                                                                    |
+| SAS attestation                                    | **Unbuilt.** Nothing in `src/` refers to it. Second item on the cut list                                                                                                                                         |
 
-So no green result has yet been produced against live data and a real anchor. Everything below
-describes what verification will prove and will not prove, not what has been demonstrated.
+A green result has now been produced against live CoinGecko data and a real devnet anchor, end to
+end. What remains undemonstrated is mainnet anchoring and the zkFetch work; everything else below
+describes a path that has been run, not merely built.
 
 ## What a green result proves
 

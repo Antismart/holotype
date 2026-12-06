@@ -64,6 +64,28 @@ describe('loadConfig', () => {
     expect(config.baseUrl).toBe('https://holotype.example');
   });
 
+  it('reads mint accounts from mainnet even when anchoring on devnet', () => {
+    // The bug this pins: one shared RPC URL sent the mint read to the anchoring cluster, so a
+    // mainnet token looked like it had no account and every chain fact came back null.
+    const config = loadConfig({
+      COINGECKO_API_KEY: 'CG-test-key',
+      SOLANA_CLUSTER: 'devnet',
+    });
+    expect(config.anchor.rpcUrl).toBe('https://api.devnet.solana.com');
+    expect(config.solanaReadRpcUrl).toBe('https://api.mainnet-beta.solana.com');
+    expect(config.solanaReadRpcUrl).not.toBe(config.anchor.rpcUrl);
+  });
+
+  it('lets the read RPC be overridden on its own', () => {
+    const config = loadConfig({
+      COINGECKO_API_KEY: 'CG-test-key',
+      SOLANA_CLUSTER: 'devnet',
+      SOLANA_READ_RPC_URL: 'https://rpc.example/mainnet',
+    });
+    expect(config.solanaReadRpcUrl).toBe('https://rpc.example/mainnet');
+    expect(config.anchor.rpcUrl).toBe('https://api.devnet.solana.com');
+  });
+
   it('prefers an explicit RPC URL over the cluster default', () => {
     const config = loadConfig({
       COINGECKO_API_KEY: 'CG-test-key',

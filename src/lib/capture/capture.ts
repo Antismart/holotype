@@ -60,9 +60,11 @@ export async function captureToken(
     apiKeyHeader: config.coingecko.apiKeyHeader,
     variant: fixtureVariant,
   });
+  // Reads go to the cluster the token lives on, which is not the cluster the hash is anchored
+  // to. Using the anchor's RPC here asked devnet about a mainnet mint and lost every chain fact.
   const mintReader = createMintReader({
     dataSource: config.dataSource,
-    rpcUrl: config.anchor.rpcUrl,
+    rpcUrl: config.solanaReadRpcUrl,
     variant: fixtureVariant,
     now,
   });

@@ -20,6 +20,16 @@ export interface AppConfig {
   coingecko: { apiKey: string | null; baseUrl: string; apiKeyHeader: string };
   store: StoreKind;
   databaseUrl: string | null;
+  /**
+   * Where token mint accounts are read, which is a different question from where hashes are
+   * anchored.
+   *
+   * Tokens live on mainnet; anchoring during development happens on devnet. Sharing one URL
+   * between the two sent the mint read to the anchoring cluster, where a mainnet token has no
+   * account, and every chain fact in the record came back null with a read error. Defaults to
+   * mainnet for that reason, whatever cluster the anchor uses.
+   */
+  solanaReadRpcUrl: string;
   anchor: {
     mode: AnchorMode;
     cluster: SolanaCluster;
@@ -147,6 +157,7 @@ export function loadConfig(env: EnvLike = runtimeEnv()): AppConfig {
   }
 
   return {
+    solanaReadRpcUrl: readOptional(env.SOLANA_READ_RPC_URL) ?? CLUSTER_RPC_URLS['mainnet-beta'],
     dataSource,
     fixtureVariant: readOptional(env.HOLOTYPE_FIXTURE_VARIANT),
     coingecko: {

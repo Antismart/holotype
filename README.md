@@ -318,11 +318,15 @@ This is a hackathon build for the Long Tail hackathon (Analytics, data and media
 from scratch on 1 December 2026 with no pre-existing codebase, targeting submission on 13 December
 ahead of the 15 December deadline. Stated plainly:
 
-- **Live CoinGecko data is the default, and the client has not yet been exercised against the real
-  API.** Fixtures are an explicit opt-in. Plan-tier annotations on the endpoints are our reading of
-  the plan matrix, not a tested result.
-- **Anchoring defaults to off.** The memo anchorer is implemented; it has not been run against a
-  cluster.
+- **Live CoinGecko data is the default and has been exercised against the real API.** A pump.fun
+  token captured on an Analyst key returned 200 from all eight calls — top holders, holders chart
+  and pool liquidity events included — in 1.8 seconds. Fixtures remain an explicit opt-in.
+- **Pool liquidity events are only tracked for `pumpswap` on Solana.** Raydium, Orca and
+  PancakeSwap pools answer `400 not tracked`, which records as a skipped call rather than a
+  failure. Pumpswap is where pump.fun launches trade, so the long-tail case is covered.
+- **Anchoring defaults to off, but works.** A capture was hashed, anchored on devnet and verified
+  back from the chain, including the tampered-hash and unknown-signature branches. Mainnet has not
+  been used.
 - **Top-holder lists are capped at 40 entries** by the upstream API on Solana. Records say so
   explicitly rather than implying the list is complete.
 - **The server-trust gap is open**, as described above. zkFetch is the planned answer and is
